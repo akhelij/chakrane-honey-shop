@@ -28,6 +28,7 @@ const emit = defineEmits(['add'])
 
       <div class="card__buy">
         <div class="card__price">
+          <span v-if="product.from" class="card__from">ابتداءً من</span>
           <span class="card__amount">{{ product.price }} {{ CURRENCY }}</span>
           <span class="card__size">{{ product.size }}</span>
         </div>
@@ -206,6 +207,12 @@ const emit = defineEmits(['add'])
   font-weight: 700;
   font-size: 1.45rem;
   color: var(--amber-700);
+}
+.card__from {
+  font-family: var(--font-ar);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  opacity: 0.75;
 }
 .card__size {
   font-family: var(--font-ar);

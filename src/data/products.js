@@ -1,67 +1,107 @@
-// The range. Sidr is the hero. Tasting notes in Classical Arabic.
-// `color` is the true varietal honey shade, shown as a swatch on each card.
-// ⚠️ PRICES ARE PLACEHOLDERS (MAD) — confirm/replace with your real prices.
+// The real Chakrane (CHAKRAN BOUEROSS) range, from the cooperative listing.
+// Prices are "starting from" (À partir de), in MAD. Tasting notes in Classical Arabic.
+// NOTE: jar images are premium placeholders (crops of the journey jar) until the
+// real labelled product photos are added to /public/products/.
 
 export const products = [
   {
-    id: 'sidr',
-    name: 'عسل السِّدر',
-    tag: 'أحاديُّ المصدر',
-    size: 'جَرّة 250غ',
-    price: 320,
-    color: '#9a5b16',
-    image: '/products/sidr.jpg',
+    id: 'morouna',
+    name: 'عسل المطرونة',
+    tag: 'نادر · فاخر',
+    size: 'جَرّة 500غ',
+    price: 110,
+    from: true,
+    color: '#7c3a14',
+    image: '/products/morouna.jpg',
     featured: true,
-    note: 'ذهبٌ داكنٌ كثيفُ القَوام، بحلاوةٍ غنيّةٍ تميلُ إلى الكَرَملِ والتمر، وأثرٍ يدومُ طويلًا على اللسان. تاجُ تشكيلتِنا، ودُرّةُ المنبع.'
+    note: 'داكنٌ نادرٌ من زهرِ القَطلَب (الأرونة)، مذاقٌ عميقٌ تُتوّجُه لمسةُ مرارةٍ نبيلة. أغلى ما في التشكيلة وأعزُّه.'
   },
   {
     id: 'daghmous',
     name: 'عسل الدغموس',
-    tag: 'الفربيون',
-    size: 'جَرّة 250غ',
-    price: 180,
-    color: '#e7c766',
+    tag: 'نادر',
+    size: 'جَرّة 500غ',
+    price: 90,
+    from: true,
+    color: '#dcbb5e',
     image: '/products/daghmous.jpg',
-    note: 'فاتحُ اللون، حادُّ الطابعِ بلسعةٍ خفيفةٍ في الحلق؛ عسلٌ نادرٌ يَعرِفُ قَدرَه أهلُ الجنوب.'
+    note: 'فاتحُ اللون، حادُّ الطابعِ بلسعةٍ خفيفةٍ في الحلق؛ عسلُ الصبّارِ النادرُ الذي يَعرِفُ قَدرَه أهلُ الجنوب.'
   },
   {
-    id: 'zaatar',
-    name: 'عسل الزعتر',
-    tag: 'جبليّ',
-    size: 'جَرّة 250غ',
-    price: 150,
-    color: '#c9761f',
-    image: '/products/zaatar.jpg',
+    id: 'thym',
+    name: 'عسل الزعتر البري',
+    tag: 'بريّ',
+    size: 'جَرّة 500غ',
+    price: 85,
+    from: true,
+    color: '#c2731c',
+    image: '/products/thym.jpg',
     note: 'كهرمانيٌّ دافئ، يفوحُ بعبيرِ الجبالِ وأعشابِها العطرة، قويُّ الحضورِ والنكهة.'
   },
   {
-    id: 'zhar',
-    name: 'عسل زهر البرتقال',
-    tag: 'مُزهِر',
-    size: 'جَرّة 250غ',
-    price: 130,
-    color: '#edc658',
-    image: '/products/zhar.jpg',
-    note: 'ذهبيٌّ رقيق، تَنسابُ فيه رائحةُ الحمضيّاتِ ونعومةُ الأزهار، خفيفٌ مُحبَّب.'
+    id: 'herbes',
+    name: 'عسل الأعشاب الجبلية',
+    tag: 'متعدّدُ الأزهار',
+    size: 'جَرّة 500غ',
+    price: 85,
+    from: true,
+    color: '#95571a',
+    image: '/products/herbes.jpg',
+    note: 'خلاصةُ أعشابِ الجبال وأزهارِها، عسلٌ غنيٌّ متعدّدُ المصادر، دافئُ النكهةِ ممتلئ.'
   },
   {
-    id: 'kharroub',
-    name: 'عسل الخرّوب',
-    tag: 'داكن',
-    size: 'جَرّة 250غ',
-    price: 140,
-    color: '#6e3a12',
-    image: '/products/kharroub.jpg',
-    note: 'بنيٌّ عميقُ اللون، حلاوةٌ مُكثَّفةٌ بلمسةٍ من الكاكاو والدِّبس، دافئٌ وغنيّ.'
+    id: 'cedre',
+    name: 'عسل الأرز',
+    tag: 'جبليّ',
+    size: 'جَرّة 500غ',
+    price: 65,
+    from: true,
+    color: '#c68a24',
+    image: '/products/cedre.jpg',
+    note: 'كهرمانيٌّ صافٍ من غاباتِ الأرز، نكهةٌ خشبيّةٌ رقيقةٌ بحلاوةٍ متّزنة.'
   },
   {
-    id: 'eucalyptus',
-    name: 'عسل الأوكاليبتوس',
-    tag: 'مُنعِش',
-    size: 'جَرّة 250غ',
-    price: 120,
-    color: '#cba24a',
-    image: '/products/eucalyptus.jpg',
-    note: 'كهرمانيٌّ هادئ، متوازنُ المذاقِ بأثرٍ مُنعشٍ يَلطُفُ الحلق، رفيقُ كلِّ صباح.'
+    id: 'chardon',
+    name: 'عسل الشوك',
+    tag: 'صافٍ',
+    size: 'جَرّة 500غ',
+    price: 65,
+    from: true,
+    color: '#d7a338',
+    image: '/products/chardon.jpg',
+    note: 'ذهبيٌّ لامعٌ من زهرِ الشوك، حلاوةٌ صافيةٌ متوازنةٌ مُحبَّبة.'
+  },
+  {
+    id: 'romarin',
+    name: 'عسل إكليل الجبل',
+    tag: 'زهريّ',
+    size: 'جَرّة 500غ',
+    price: 60,
+    from: true,
+    color: '#e3c66a',
+    image: '/products/romarin.jpg',
+    note: 'ذهبيٌّ فاتح، رقيقٌ عطرٌ بمذاقٍ زهريٍّ لطيفٍ يُنعِش.'
+  },
+  {
+    id: 'ricin',
+    name: 'عسل الخروع',
+    tag: 'ناعم',
+    size: 'جَرّة 500غ',
+    price: 60,
+    from: true,
+    color: '#be8226',
+    image: '/products/ricin.jpg',
+    note: 'كهرمانيٌّ متوسّط، طيّبُ المذاقِ بقَوامٍ ناعمٍ سلس.'
+  },
+  {
+    id: 'lavande',
+    name: 'عسل الخزامى',
+    tag: 'عطريّ',
+    size: 'جَرّة 500غ',
+    price: 60,
+    from: true,
+    color: '#dfb64a',
+    image: '/products/lavande.jpg',
+    note: 'ذهبيٌّ فاتحٌ بعطرِ الخزامى، نكهةٌ زهريّةٌ هادئةٌ مريحة.'
   }
 ]
