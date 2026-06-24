@@ -114,7 +114,9 @@ onBeforeUnmount(() => {
       <!-- Opening movement / hero -->
       <div ref="heroRef" class="beat beat--hero">
         <p class="eyebrow" dir="ltr">Premium Moroccan Honey</p>
-        <h1 class="logo hero__logo" dir="ltr">Chakrane</h1>
+        <h1 class="hero__logo">
+          <img src="/chakrane-logo.png" alt="Chakrane — premium Moroccan honey" class="brandmark" />
+        </h1>
         <p class="hero__line">{{ heroLine }}</p>
         <div class="scrollcue" aria-hidden="true">
           <span class="scrollcue__word">اسحب للأسفل</span>
@@ -145,7 +147,9 @@ onBeforeUnmount(() => {
     >
       <div class="static-hero__panel">
         <p class="eyebrow" dir="ltr">Premium Moroccan Honey</p>
-        <h1 class="logo hero__logo" dir="ltr">Chakrane</h1>
+        <h1 class="hero__logo">
+          <img src="/chakrane-logo.png" alt="Chakrane — premium Moroccan honey" class="brandmark" />
+        </h1>
         <p class="hero__line">{{ heroLine }}</p>
       </div>
     </header>
@@ -256,9 +260,11 @@ onBeforeUnmount(() => {
 
 /* ---------- Hero / opening ---------- */
 .hero__logo {
-  font-size: clamp(4.2rem, 15vw, 11rem);
-  line-height: 0.9;
-  margin: 0.1rem 0 0.5rem;
+  width: min(34rem, 84vw);
+  margin: 0.2rem 0 0.7rem;
+}
+.hero__logo img {
+  filter: drop-shadow(0 8px 24px rgba(40, 26, 12, 0.28));
 }
 .hero__line {
   font-family: var(--font-ar-display);

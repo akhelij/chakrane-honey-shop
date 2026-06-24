@@ -24,9 +24,8 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 
 <template>
   <header class="siteheader" :class="{ 'is-visible': visible }">
-    <a class="siteheader__brand" href="#top" dir="ltr" aria-label="Chakrane — back to top">
-      <span class="siteheader__logo">Chakrane</span>
-      <span class="siteheader__ar">شَكران</span>
+    <a class="siteheader__brand" href="#top" aria-label="Chakrane — back to top">
+      <img src="/chakrane-logo.png" alt="Chakrane" class="siteheader__logo brandmark" />
     </a>
 
     <button
@@ -97,10 +96,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   text-decoration: none;
 }
 .siteheader__logo {
-  font-family: var(--font-script);
-  font-size: clamp(1.7rem, 3vw, 2.2rem);
-  line-height: 1;
-  color: var(--amber-700);
+  width: clamp(6rem, 13vw, 8rem);
 }
 .siteheader__ar {
   font-family: var(--font-ar-display);

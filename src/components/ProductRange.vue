@@ -87,7 +87,7 @@ onBeforeUnmount(() => ctx && ctx.revert())
     <p class="range__closing">{{ closingLine }}</p>
 
     <footer class="range__foot">
-      <span class="logo range__sign" dir="ltr">Chakrane</span>
+      <img src="/chakrane-logo.png" alt="Chakrane" class="range__sign brandmark" />
       <span class="range__copy">عسلٌ مغربيٌّ فاخر · شَكران</span>
     </footer>
   </section>
@@ -184,8 +184,8 @@ onBeforeUnmount(() => ctx && ctx.revert())
   margin: 0 auto;
 }
 .range__sign {
-  font-size: clamp(2.4rem, 5vw, 3.4rem);
-  line-height: 1;
+  width: clamp(12rem, 26vw, 17rem);
+  margin-bottom: 0.2rem;
 }
 .range__copy {
   font-family: var(--font-ar);

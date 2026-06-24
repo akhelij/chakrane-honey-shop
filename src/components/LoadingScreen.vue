@@ -9,7 +9,7 @@ defineProps({
     <div v-if="!done" class="loader" role="status" aria-live="polite">
       <div class="loader__inner">
         <p class="loader__eyebrow" dir="ltr">Premium Moroccan Honey</p>
-        <h1 class="logo loader__logo" dir="ltr">Chakrane</h1>
+        <img src="/chakrane-logo.png" alt="Chakrane" class="loader__logo brandmark" />
         <div class="loader__drip" aria-hidden="true"><span></span></div>
         <p class="loader__hint">…نُحضِّرُ الحكاية</p>
       </div>
@@ -48,9 +48,8 @@ defineProps({
 }
 
 .loader__logo {
-  margin: 0.1rem 0 0.6rem;
-  font-size: clamp(3.4rem, 11vw, 6rem);
-  line-height: 1;
+  width: min(20rem, 64vw);
+  margin: 0.4rem 0 0.7rem;
 }
 
 /* A honey drop that swells and falls */

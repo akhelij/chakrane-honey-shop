@@ -6,6 +6,9 @@ dist-ssr
 .vite
 vite.config.js.timestamp-*
 
+# raw logo master (optimized version lives in public/chakrane-logo.png)
+/logo.png
+
 # editor
 .vscode/*
 !.vscode/extensions.json

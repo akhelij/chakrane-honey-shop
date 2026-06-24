@@ -70,7 +70,16 @@ a {
   color: inherit;
 }
 
-/* ---- the cursive wordmark ---- */
+/* ---- the brand logo image (cursive Chakrane + bee) ---- */
+.brandmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ---- legacy cursive wordmark (kept for fallback/use elsewhere) ---- */
 .logo {
   font-family: var(--font-script);
   font-weight: 400;
