@@ -1,4 +1,5 @@
 <script setup>
+import { ref } from 'vue'
 import { CURRENCY } from '../config.js'
 
 const props = defineProps({
@@ -6,12 +7,20 @@ const props = defineProps({
   featured: { type: Boolean, default: false }
 })
 const emit = defineEmits(['add'])
+
+// Prefer the real product photo; fall back to the local premium crop if it fails.
+const imgSrc = ref(props.product.photo || props.product.image)
+function onImgError() {
+  if (props.product.image && imgSrc.value !== props.product.image) {
+    imgSrc.value = props.product.image
+  }
+}
 </script>
 
 <template>
   <article class="card" :class="{ 'card--featured': featured }">
     <div class="card__media">
-      <img :src="product.image" :alt="product.name" loading="lazy" decoding="async" />
+      <img :src="imgSrc" @error="onImgError" :alt="product.name" loading="lazy" decoding="async" />
       <span v-if="featured" class="card__badge">الأكثر تميُّزًا</span>
     </div>
 
