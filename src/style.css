@@ -1,0 +1,115 @@
+/* ============================================================
+   Chakrane — design tokens & base
+   warm cream → honey-amber, soft hand-made clay aesthetic
+   ============================================================ */
+:root {
+  /* palette */
+  --cream-100: #fbf3e1;
+  --cream-200: #f4e7cc;
+  --cream-300: #e8d6ad;
+  --sand: #e0c089;
+  --honey: #e0a52e;
+  --honey-600: #c98a1e;
+  --amber-700: #a96e18;
+  --amber-900: #6f4711;
+  --clay: #c46b45;
+  --clay-600: #a8542f;
+  --sage: #9fb089;
+  --ink: #3a2614;
+  --ink-soft: #6e523a;
+
+  /* type */
+  --font-ar: 'Amiri', 'Times New Roman', serif;
+  --font-ar-display: 'Aref Ruqaa', 'Amiri', serif;
+  --font-latin: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Pinyon Script', 'Cormorant Garamond', cursive;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto; /* Lenis / ScrollTrigger own the scroll */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cream-200);
+  color: var(--ink);
+  font-family: var(--font-latin);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+#app {
+  position: relative;
+}
+
+#top {
+  position: absolute;
+  top: 0;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---- the cursive wordmark ---- */
+.logo {
+  font-family: var(--font-script);
+  font-weight: 400;
+  color: transparent;
+  background: linear-gradient(180deg, #f6dca6 0%, #e7b25a 48%, #c98a1e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 4px 20px rgba(60, 38, 12, 0.35));
+  letter-spacing: 0.01em;
+}
+
+/* ---- small latin eyebrow label ---- */
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-latin);
+  text-transform: uppercase;
+  letter-spacing: 0.44em;
+  font-size: clamp(0.66rem, 1.4vw, 0.82rem);
+  font-weight: 600;
+  color: var(--cream-100);
+  opacity: 0.92;
+  padding-inline-start: 0.44em;
+  text-shadow: 0 1px 12px rgba(36, 22, 10, 0.55);
+}
+
+/* respect reduced motion globally for any animation we add */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* selection */
+::selection {
+  background: rgba(224, 165, 46, 0.3);
+  color: var(--amber-900);
+}

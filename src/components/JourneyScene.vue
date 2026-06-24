@@ -1,0 +1,385 @@
+<script setup>
+import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { heroLine, beats } from '../data/poem.js'
+import { prefersReducedMotion } from '../composables/useReducedMotion.js'
+import { createScrollJourney } from '../composables/useScrollJourney.js'
+
+const emit = defineEmits(['ready'])
+
+const reduced = prefersReducedMotion()
+const poster = '/journey-poster.jpg'
+
+const journeyRef = ref(null)
+const stageRef = ref(null)
+const videoRef = ref(null)
+const heroRef = ref(null)
+const beatRefs = ref([])
+
+const setBeatRef = (el, i) => {
+  if (el) beatRefs.value[i] = el
+}
+
+let cleanup = null
+let readyEmitted = false
+
+function markReady() {
+  if (readyEmitted) return
+  readyEmitted = true
+  emit('ready')
+}
+
+function primeVideo() {
+  const v = videoRef.value
+  if (!v) return
+  // A muted play()/pause() forces decoders to warm up (esp. iOS Safari),
+  // so the very first scrub is smooth.
+  const p = v.play()
+  if (p && typeof p.then === 'function') {
+    p.then(() => v.pause()).catch(() => {})
+  }
+}
+
+onMounted(async () => {
+  const v = videoRef.value
+
+  if (v) {
+    if (v.readyState >= 2) {
+      markReady()
+      primeVideo()
+    } else {
+      v.addEventListener(
+        'loadeddata',
+        () => {
+          markReady()
+          primeVideo()
+        },
+        { once: true }
+      )
+    }
+    // Safety net so the curtain never gets stuck on a slow/unsupported load.
+    setTimeout(markReady, 7000)
+  } else {
+    markReady()
+  }
+
+  if (reduced) return
+
+  await nextTick()
+
+  const start = () => {
+    cleanup = createScrollJourney({
+      journeyEl: journeyRef.value,
+      stageEl: stageRef.value,
+      videoEl: videoRef.value,
+      heroEl: heroRef.value,
+      beatEls: beatRefs.value,
+      beats
+    })
+  }
+
+  // Wait for fonts so the pin measurements are correct.
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => requestAnimationFrame(start))
+  } else {
+    requestAnimationFrame(start)
+  }
+})
+
+onBeforeUnmount(() => {
+  if (cleanup) cleanup()
+})
+</script>
+
+<template>
+  <!-- ============ Cinematic, scroll-tied journey ============ -->
+  <section v-if="!reduced" ref="journeyRef" class="journey" aria-label="رحلة صناعة العسل">
+    <div ref="stageRef" class="journey__stage">
+      <video
+        ref="videoRef"
+        class="journey__video"
+        :poster="poster"
+        src="/journey.mp4"
+        muted
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        disablepictureinpicture
+        tabindex="-1"
+        aria-hidden="true"
+      ></video>
+
+      <div class="journey__scrim" aria-hidden="true"></div>
+      <div class="journey__grain" aria-hidden="true"></div>
+
+      <!-- Opening movement / hero -->
+      <div ref="heroRef" class="beat beat--hero">
+        <p class="eyebrow" dir="ltr">Premium Moroccan Honey</p>
+        <h1 class="logo hero__logo" dir="ltr">Chakrane</h1>
+        <p class="hero__line">{{ heroLine }}</p>
+        <div class="scrollcue" aria-hidden="true">
+          <span class="scrollcue__word">اسحب للأسفل</span>
+          <span class="scrollcue__rail"><span class="scrollcue__dot"></span></span>
+        </div>
+      </div>
+
+      <!-- Poem beats -->
+      <article
+        v-for="(b, i) in beats"
+        :key="b.id"
+        :ref="(el) => setBeatRef(el, i)"
+        class="beat"
+        :class="'beat--' + b.id"
+      >
+        <span class="beat__index" dir="ltr">0{{ i + 1 }}</span>
+        <h2 class="beat__title">{{ b.title }}</h2>
+        <p v-for="(ln, j) in b.lines" :key="j" class="beat__line">{{ ln }}</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Reduced-motion: static poem ============ -->
+  <section v-else class="journey-static" aria-label="رحلة صناعة العسل">
+    <header
+      class="static-hero"
+      :style="{ backgroundImage: `url(${poster})` }"
+    >
+      <div class="static-hero__panel">
+        <p class="eyebrow" dir="ltr">Premium Moroccan Honey</p>
+        <h1 class="logo hero__logo" dir="ltr">Chakrane</h1>
+        <p class="hero__line">{{ heroLine }}</p>
+      </div>
+    </header>
+
+    <article
+      v-for="(b, i) in beats"
+      :key="b.id"
+      class="static-beat"
+      :style="{ backgroundImage: `url(${b.still})` }"
+    >
+      <div class="static-beat__panel">
+        <span class="beat__index" dir="ltr">0{{ i + 1 }}</span>
+        <h2 class="beat__title">{{ b.title }}</h2>
+        <p v-for="(ln, j) in b.lines" :key="j" class="beat__line">{{ ln }}</p>
+      </div>
+    </article>
+  </section>
+</template>
+
+<style scoped>
+/* ---------- Animated journey ---------- */
+.journey {
+  position: relative;
+  height: 580vh; /* scroll distance that drives the 15s of footage */
+}
+
+.journey__stage {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--cream-200);
+}
+
+.journey__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* nudge slightly so the focal action sits a touch above dead-centre */
+  object-position: 50% 46%;
+}
+
+/* legibility scrim — soft top + warm pooled bottom, plus a gentle vignette */
+.journey__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(130% 80% at 50% 38%, transparent 42%, rgba(58, 38, 20, 0.32) 100%),
+    linear-gradient(
+      to bottom,
+      rgba(40, 26, 12, 0.28) 0%,
+      rgba(40, 26, 12, 0) 24%,
+      rgba(40, 26, 12, 0) 60%,
+      rgba(40, 26, 12, 0.42) 100%
+    );
+}
+
+/* faint film grain for a tactile, hand-made feel */
+.journey__grain {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.beat {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  will-change: opacity, transform;
+}
+/* poem beats start hidden; the journey controller fades them in */
+.beat--field,
+.beat--hive,
+.beat--jar {
+  opacity: 0;
+}
+
+/* a soft glow plate behind the text guarantees legibility on any frame */
+.beat::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    46% 40% at 50% 50%,
+    rgba(38, 24, 12, 0.46) 0%,
+    rgba(38, 24, 12, 0.22) 45%,
+    transparent 72%
+  );
+  -webkit-mask-image: radial-gradient(60% 55% at 50% 50%, #000 40%, transparent 75%);
+  mask-image: radial-gradient(60% 55% at 50% 50%, #000 40%, transparent 75%);
+}
+
+.beat > * {
+  position: relative;
+}
+
+/* ---------- Hero / opening ---------- */
+.hero__logo {
+  font-size: clamp(4.2rem, 15vw, 11rem);
+  line-height: 0.9;
+  margin: 0.1rem 0 0.5rem;
+}
+.hero__line {
+  font-family: var(--font-ar-display);
+  font-size: clamp(1.35rem, 3.6vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--cream-100);
+  max-width: 22ch;
+  margin: 0.4rem auto 0;
+  text-shadow: 0 2px 22px rgba(36, 22, 10, 0.55);
+}
+
+.scrollcue {
+  position: absolute;
+  inset-block-end: clamp(1.6rem, 5vh, 3rem);
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+.scrollcue__word {
+  font-family: var(--font-ar);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--cream-100);
+  opacity: 0.85;
+  text-shadow: 0 1px 12px rgba(36, 22, 10, 0.6);
+}
+.scrollcue__rail {
+  position: relative;
+  width: 2px;
+  height: 46px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, rgba(255, 244, 222, 0.7), rgba(255, 244, 222, 0));
+  overflow: hidden;
+}
+.scrollcue__dot {
+  position: absolute;
+  inset-inline-start: -2px;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cream-100);
+  box-shadow: 0 0 8px rgba(255, 240, 210, 0.9);
+  animation: cue 1.9s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@keyframes cue {
+  0% { transform: translateY(-8px); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateY(46px); opacity: 0; }
+}
+
+/* ---------- Poem typography ---------- */
+.beat__index {
+  font-family: var(--font-latin);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  color: var(--honey);
+  opacity: 0.9;
+  margin-bottom: 1.1rem;
+  padding-inline-start: 0.5em;
+}
+.beat__title {
+  font-family: var(--font-ar-display);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 7vw, 4.6rem);
+  line-height: 1.4;
+  margin: 0 0 clamp(1rem, 2.5vw, 1.8rem);
+  color: transparent;
+  background: linear-gradient(180deg, #fbe6c2 0%, #f0c067 55%, #d99a2b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 3px 18px rgba(36, 22, 10, 0.5));
+}
+.beat__line {
+  font-family: var(--font-ar);
+  font-size: clamp(1.2rem, 3.1vw, 2.05rem);
+  line-height: 2.05;
+  margin: 0.1rem 0;
+  color: var(--cream-100);
+  max-width: 28ch;
+  text-shadow: 0 2px 20px rgba(36, 22, 10, 0.6);
+}
+
+/* ---------- Reduced-motion static layout ---------- */
+.journey-static {
+  display: flex;
+  flex-direction: column;
+}
+.static-hero,
+.static-beat {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: clamp(2rem, 6vw, 5rem);
+  background-size: cover;
+  background-position: center;
+}
+.static-hero::after,
+.static-beat::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 55% at 50% 50%, rgba(36, 22, 10, 0.5), rgba(36, 22, 10, 0.2) 60%, rgba(36, 22, 10, 0.55));
+}
+.static-hero__panel,
+.static-beat__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (max-width: 600px) {
+  .beat__line { line-height: 1.95; }
+  .hero__line { line-height: 1.8; }
+}
+</style>
