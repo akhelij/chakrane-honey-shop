@@ -2,7 +2,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useCart } from '../composables/useCart.js'
 
-const { cart } = useCart()
+const { count, openCart } = useCart()
 const visible = ref(false)
 let ticking = false
 
@@ -13,13 +13,6 @@ function onScroll() {
     visible.value = window.scrollY > window.innerHeight * 0.65
     ticking = false
   })
-}
-
-function goRange() {
-  const el = document.getElementById('range')
-  if (!el) return
-  if (window.__lenis) window.__lenis.scrollTo(el, { offset: -40 })
-  else el.scrollIntoView({ behavior: 'smooth' })
 }
 
 onMounted(() => {
@@ -37,11 +30,11 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
     </a>
 
     <button
-      v-if="cart.count > 0"
+      v-if="count > 0"
       class="siteheader__cart"
       type="button"
-      @click="goRange"
-      :aria-label="`السلّة: ${cart.count}`"
+      @click="openCart"
+      :aria-label="`فتح السلّة: ${count}`"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path
@@ -55,7 +48,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
         <circle cx="9.5" cy="20" r="1.4" fill="currentColor" />
         <circle cx="17.5" cy="20" r="1.4" fill="currentColor" />
       </svg>
-      <span class="siteheader__count">{{ cart.count }}</span>
+      <span class="siteheader__count">{{ count }}</span>
     </button>
   </header>
 </template>

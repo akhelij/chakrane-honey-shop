@@ -1,4 +1,6 @@
 <script setup>
+import { CURRENCY } from '../config.js'
+
 const props = defineProps({
   product: { type: Object, required: true },
   featured: { type: Boolean, default: false }
@@ -24,7 +26,12 @@ const emit = defineEmits(['add'])
 
       <p class="card__note">{{ product.note }}</p>
 
-      <button class="card__btn" type="button" @click="emit('add', product)">
+      <div class="card__buy">
+        <div class="card__price">
+          <span class="card__amount">{{ product.price }} {{ CURRENCY }}</span>
+          <span class="card__size">{{ product.size }}</span>
+        </div>
+        <button class="card__btn" type="button" @click="emit('add', product)">
         <svg viewBox="0 0 24 24" aria-hidden="true" class="card__cart">
           <path
             d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h7.8a1.5 1.5 0 0 0 1.45-1.1L21 7H6"
@@ -38,7 +45,8 @@ const emit = defineEmits(['add'])
           <circle cx="17.5" cy="20" r="1.4" fill="currentColor" />
         </svg>
         <span>أضِفْ إلى السلّة</span>
-      </button>
+        </button>
+      </div>
     </div>
   </article>
 </template>
@@ -174,6 +182,39 @@ const emit = defineEmits(['add'])
 .card__cart {
   width: 19px;
   height: 19px;
+}
+
+.card__buy {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.card__buy .card__btn {
+  margin-top: 0;
+  align-self: auto;
+}
+.card__price {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+.card__amount {
+  font-family: var(--font-ar-display);
+  font-weight: 700;
+  font-size: 1.45rem;
+  color: var(--amber-700);
+}
+.card__size {
+  font-family: var(--font-ar);
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  opacity: 0.85;
+}
+.card--featured .card__amount {
+  font-size: 1.9rem;
 }
 
 /* ---------- Featured (Sidr) ---------- */

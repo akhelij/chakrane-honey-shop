@@ -4,6 +4,7 @@ import LoadingScreen from './components/LoadingScreen.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import JourneyScene from './components/JourneyScene.vue'
 import ProductRange from './components/ProductRange.vue'
+import CartDrawer from './components/CartDrawer.vue'
 import { useCart } from './composables/useCart.js'
 
 const ready = ref(false)
@@ -19,6 +20,8 @@ const { cart } = useCart()
     <JourneyScene @ready="ready = true" />
     <ProductRange />
   </main>
+
+  <CartDrawer />
 
   <!-- UI-only cart confirmation -->
   <Transition name="toast">
