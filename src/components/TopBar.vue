@@ -16,12 +16,14 @@ function onScroll() {
   })
 }
 
-function goAbout() {
-  const el = document.getElementById('about')
+function scrollToId(id) {
+  const el = document.getElementById(id)
   if (!el) return
   if (window.__lenis) window.__lenis.scrollTo(el, { offset: -50 })
   else el.scrollIntoView({ behavior: 'smooth' })
 }
+const goRange = () => scrollToId('range')
+const goAbout = () => scrollToId('about')
 
 onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
@@ -55,8 +57,10 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
     </a>
 
     <nav class="topbar__side topbar__nav">
-      <button type="button" class="topbar__link" @click="goAbout">قصّتنا</button>
+      <button type="button" class="topbar__link" @click="goRange">تشكيلتنا</button>
       <span class="topbar__sep" aria-hidden="true">·</span>
+      <button type="button" class="topbar__link" @click="goAbout">قصّتنا</button>
+      <span class="topbar__sep topbar__sep--loc" aria-hidden="true">·</span>
       <span class="topbar__loc">طنجة · المغرب</span>
     </nav>
   </div>
@@ -175,7 +179,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 
 @media (max-width: 540px) {
   .topbar__loc,
-  .topbar__sep {
+  .topbar__sep--loc {
     display: none;
   }
 }

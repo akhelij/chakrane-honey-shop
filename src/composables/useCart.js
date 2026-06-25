@@ -23,6 +23,8 @@ function add(product) {
   state.toast = product.name
   clearTimeout(toastTimer)
   toastTimer = setTimeout(() => (state.toast = null), 2200)
+  // open the side cart so the customer sees what they added
+  state.open = true
 }
 
 function setQty(id, qty) {
