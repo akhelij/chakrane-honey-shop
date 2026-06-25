@@ -241,20 +241,25 @@ onBeforeUnmount(() => {
   opacity: 0;
 }
 
-/* a soft glow plate behind the text guarantees legibility on any frame */
+/* a soft dark pool behind the poem keeps the light text readable on a bright
+   field frame as well as the darker hive/jar frames */
 .beat::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: radial-gradient(
-    46% 40% at 50% 50%,
-    rgba(38, 24, 12, 0.46) 0%,
-    rgba(38, 24, 12, 0.22) 45%,
-    transparent 72%
+    66% 56% at 50% 49%,
+    rgba(20, 12, 4, 0.74) 0%,
+    rgba(20, 12, 4, 0.56) 36%,
+    rgba(20, 12, 4, 0.22) 62%,
+    transparent 82%
   );
-  -webkit-mask-image: radial-gradient(60% 55% at 50% 50%, #000 40%, transparent 75%);
-  mask-image: radial-gradient(60% 55% at 50% 50%, #000 40%, transparent 75%);
+}
+/* the opening holds on the bright field and uses dark text + the black logo,
+   so it doesn't need (or want) the dark pool */
+.beat--hero::before {
+  display: none;
 }
 
 .beat > * {
@@ -275,9 +280,19 @@ onBeforeUnmount(() => {
   font-weight: 400;
   line-height: 1.9;
   color: var(--cream-100);
-  max-width: 22ch;
+  max-width: 24ch;
   margin: 0.4rem auto 0;
   text-shadow: 0 2px 22px rgba(36, 22, 10, 0.55);
+}
+/* the animated opening holds on the bright field — dark text reads best there
+   and pairs with the black logo (the static/reduced-motion hero keeps light text) */
+.beat--hero .eyebrow {
+  color: var(--amber-900);
+  text-shadow: 0 1px 10px rgba(255, 246, 230, 0.6);
+}
+.beat--hero .hero__line {
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(255, 248, 235, 0.55), 0 2px 16px rgba(255, 246, 230, 0.65);
 }
 
 .scrollcue {
@@ -293,16 +308,16 @@ onBeforeUnmount(() => {
   font-family: var(--font-ar);
   font-size: 0.95rem;
   letter-spacing: 0.04em;
-  color: var(--cream-100);
-  opacity: 0.85;
-  text-shadow: 0 1px 12px rgba(36, 22, 10, 0.6);
+  color: var(--ink-soft);
+  opacity: 0.9;
+  text-shadow: 0 1px 10px rgba(255, 246, 230, 0.6);
 }
 .scrollcue__rail {
   position: relative;
   width: 2px;
   height: 46px;
   border-radius: 2px;
-  background: linear-gradient(to bottom, rgba(255, 244, 222, 0.7), rgba(255, 244, 222, 0));
+  background: linear-gradient(to bottom, rgba(90, 60, 28, 0.6), rgba(90, 60, 28, 0));
   overflow: hidden;
 }
 .scrollcue__dot {
@@ -312,8 +327,8 @@ onBeforeUnmount(() => {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--cream-100);
-  box-shadow: 0 0 8px rgba(255, 240, 210, 0.9);
+  background: var(--amber-900);
+  box-shadow: 0 0 8px rgba(255, 244, 222, 0.7);
   animation: cue 1.9s cubic-bezier(0.6, 0, 0.3, 1) infinite;
 }
 @keyframes cue {
@@ -340,19 +355,19 @@ onBeforeUnmount(() => {
   line-height: 1.4;
   margin: 0 0 clamp(1rem, 2.5vw, 1.8rem);
   color: transparent;
-  background: linear-gradient(180deg, #fbe6c2 0%, #f0c067 55%, #d99a2b 100%);
+  background: linear-gradient(180deg, #fff1d4 0%, #f7d079 52%, #e8aa31 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  filter: drop-shadow(0 3px 18px rgba(36, 22, 10, 0.5));
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.42)) drop-shadow(0 6px 22px rgba(10, 6, 2, 0.55));
 }
 .beat__line {
   font-family: var(--font-ar);
   font-size: clamp(1.2rem, 3.1vw, 2.05rem);
   line-height: 2.05;
   margin: 0.1rem 0;
-  color: var(--cream-100);
-  max-width: 28ch;
-  text-shadow: 0 2px 20px rgba(36, 22, 10, 0.6);
+  color: #fdf4e1;
+  max-width: 30ch;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 3px 24px rgba(10, 6, 2, 0.72);
 }
 
 /* ---------- Reduced-motion static layout ---------- */
