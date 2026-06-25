@@ -35,12 +35,7 @@ const highlights = [
       </ul>
 
       <div class="about__cert">
-        <span class="about__cert-seal" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 2.5l2.4 1.7 2.9-.2 1 2.7 2.4 1.6-.8 2.8.8 2.8-2.4 1.6-1 2.7-2.9-.2L12 21.5l-2.4-1.7-2.9.2-1-2.7L3.3 15.7l.8-2.8-.8-2.8 2.4-1.6 1-2.7 2.9.2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-            <path d="M8.6 12.2l2.3 2.3 4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
+        <img src="/onssa.png" class="about__cert-logo" alt="ONSSA" />
         <div class="about__cert-text">
           <span class="about__cert-label">الشهاداتُ المتوفّرة</span>
           <span class="about__cert-name">معتمَدة من ONSSA</span>
@@ -57,6 +52,10 @@ const highlights = [
     <footer class="about__foot">
       <img src="/chakrane-logo.png" alt="Chakrane" class="about__sign brandmark" />
       <p class="about__copy">عسلٌ مغربيٌّ فاخر · تعاونية شَكران بويرُوس · طنجة</p>
+      <div class="about__foot-cert">
+        <span>معتمَدة من</span>
+        <img src="/onssa.png" alt="ONSSA" />
+      </div>
       <SocialLinks class="about__foot-social" />
     </footer>
   </section>
@@ -140,15 +139,11 @@ const highlights = [
   box-shadow: 0 16px 36px -24px rgba(90, 56, 18, 0.5);
   text-align: start;
 }
-.about__cert-seal {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
+.about__cert-logo {
+  height: clamp(2.8rem, 6vw, 3.6rem);
+  width: auto;
   flex: none;
-  color: var(--honey-600);
 }
-.about__cert-seal svg { width: 100%; height: 100%; }
 .about__cert-text { display: flex; flex-direction: column; gap: 0.05rem; }
 .about__cert-label {
   font-family: var(--font-latin);
@@ -204,6 +199,18 @@ const highlights = [
   text-align: center;
 }
 .about__foot-social { color: var(--amber-900); --social-size: 2.2rem; margin-top: 0.2rem; }
+.about__foot-cert {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-ar);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.about__foot-cert img {
+  height: 1.7rem;
+  width: auto;
+}
 
 @media (max-width: 620px) {
   .about__stats { grid-template-columns: repeat(2, 1fr); }
