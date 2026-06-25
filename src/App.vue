@@ -2,7 +2,6 @@
 import { ref } from 'vue'
 import TopBar from './components/TopBar.vue'
 import LoadingScreen from './components/LoadingScreen.vue'
-import SiteHeader from './components/SiteHeader.vue'
 import JourneyScene from './components/JourneyScene.vue'
 import ProductRange from './components/ProductRange.vue'
 import AboutSection from './components/AboutSection.vue'
@@ -17,7 +16,6 @@ const { cart } = useCart()
   <span id="top"></span>
   <LoadingScreen :done="ready" />
   <TopBar />
-  <SiteHeader />
 
   <main>
     <JourneyScene @ready="ready = true" />
