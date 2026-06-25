@@ -4,7 +4,7 @@ import SocialLinks from './SocialLinks.vue'
 const highlights = [
   { value: '2017', label: 'سنةُ التأسيس' },
   { value: 'طنجة', label: 'المقرّ' },
-  { value: '٥', label: 'أعضاءٌ مؤسِّسون' },
+  { value: '5', label: 'أعضاءٌ مؤسِّسون' },
   { value: 'النحالة', label: 'خبرتُنا' }
 ]
 </script>

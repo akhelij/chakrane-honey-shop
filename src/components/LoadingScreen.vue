@@ -8,7 +8,7 @@ defineProps({
   <Transition name="load">
     <div v-if="!done" class="loader" role="status" aria-live="polite">
       <div class="loader__inner">
-        <p class="loader__eyebrow" dir="ltr">Premium Moroccan Honey</p>
+        <p class="loader__eyebrow">عسلٌ مغربيٌّ فاخر</p>
         <img src="/chakrane-logo.png" alt="Chakrane" class="loader__logo brandmark" />
         <div class="loader__drip" aria-hidden="true"><span></span></div>
         <p class="loader__hint">…نُحضِّرُ الحكاية</p>
@@ -37,14 +37,12 @@ defineProps({
 
 .loader__eyebrow {
   margin: 0;
-  font-family: var(--font-latin);
-  text-transform: uppercase;
-  letter-spacing: 0.42em;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-family: var(--font-ar);
+  letter-spacing: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
   color: var(--amber-700);
-  opacity: 0.85;
-  padding-inline-start: 0.42em;
+  opacity: 0.9;
 }
 
 .loader__logo {

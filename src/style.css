@@ -94,17 +94,15 @@ a {
   letter-spacing: 0.01em;
 }
 
-/* ---- small latin eyebrow label ---- */
+/* ---- small Arabic eyebrow label ---- */
 .eyebrow {
   margin: 0;
-  font-family: var(--font-latin);
-  text-transform: uppercase;
-  letter-spacing: 0.44em;
-  font-size: clamp(0.66rem, 1.4vw, 0.82rem);
-  font-weight: 600;
+  font-family: var(--font-ar);
+  letter-spacing: 0;
+  font-size: clamp(1rem, 2.1vw, 1.25rem);
+  font-weight: 700;
   color: var(--cream-100);
-  opacity: 0.92;
-  padding-inline-start: 0.44em;
+  opacity: 0.95;
   text-shadow: 0 1px 12px rgba(36, 22, 10, 0.55);
 }
 

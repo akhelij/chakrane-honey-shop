@@ -113,7 +113,7 @@ onBeforeUnmount(() => {
 
       <!-- Opening movement / hero -->
       <div ref="heroRef" class="beat beat--hero">
-        <p class="eyebrow" dir="ltr">Premium Moroccan Honey</p>
+        <p class="eyebrow">عسلٌ مغربيٌّ فاخر</p>
         <h1 class="hero__logo">
           <img src="/chakrane-logo.png" alt="Chakrane — premium Moroccan honey" class="brandmark" />
         </h1>
@@ -146,7 +146,7 @@ onBeforeUnmount(() => {
       :style="{ backgroundImage: `url(${poster})` }"
     >
       <div class="static-hero__panel">
-        <p class="eyebrow" dir="ltr">Premium Moroccan Honey</p>
+        <p class="eyebrow">عسلٌ مغربيٌّ فاخر</p>
         <h1 class="hero__logo">
           <img src="/chakrane-logo.png" alt="Chakrane — premium Moroccan honey" class="brandmark" />
         </h1>
