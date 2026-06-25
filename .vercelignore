@@ -1,0 +1,6 @@
+node_modules
+dist
+.git
+brand-src
+*.local
+.DS_Store
