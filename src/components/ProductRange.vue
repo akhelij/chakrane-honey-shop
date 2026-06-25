@@ -59,10 +59,7 @@ onBeforeUnmount(() => ctx && ctx.revert())
     <div class="range__intro">
       <p class="range__eyebrow">تشكيلةُ شَكران</p>
       <h2 class="range__title">أنواعٌ مِن العسل، مصدرُها واحد</h2>
-      <p class="range__sub">
-        مِن مُروجِ المغربِ إلى جَرّةٍ تحملُ اسمَنا — لكلِّ نوعٍ طابعُه ولونُه،
-        وكلُّها مِن نحلةٍ واحدةٍ ومنبعٍ واحد.
-      </p>
+      <p class="range__sub">مِن مُروجِ المغربِ إلى جَرّةٍ تحملُ اسمَنا.</p>
     </div>
 
     <ProductCard
