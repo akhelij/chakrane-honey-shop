@@ -85,11 +85,6 @@ onBeforeUnmount(() => ctx && ctx.revert())
     </div>
 
     <p class="range__closing">{{ closingLine }}</p>
-
-    <footer class="range__foot">
-      <img src="/chakrane-logo.png" alt="Chakrane" class="range__sign brandmark" />
-      <span class="range__copy">عسلٌ مغربيٌّ فاخر · شَكران</span>
-    </footer>
   </section>
 </template>
 

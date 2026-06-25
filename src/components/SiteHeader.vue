@@ -55,7 +55,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 <style scoped>
 .siteheader {
   position: fixed;
-  inset-block-start: 0;
+  inset-block-start: var(--topbar-h);
   inset-inline: 0;
   z-index: 40;
   display: flex;
