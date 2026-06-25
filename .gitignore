@@ -6,8 +6,6 @@ dist-ssr
 .vite
 vite.config.js.timestamp-*
 
-# raw logo master (optimized version lives in public/chakrane-logo.png)
-/logo.png
 
 # editor
 .vscode/*
@@ -19,5 +17,6 @@ vite.config.js.timestamp-*
 *.sln
 *.sw?
 
-# raw onssa master (optimized version in public/onssa.png)
-/onssa.png
+
+# raw brand masters (optimized versions live in public/)
+/brand-src/

@@ -192,6 +192,9 @@ onBeforeUnmount(() => {
   object-fit: cover;
   /* nudge slightly so the focal action sits a touch above dead-centre */
   object-position: 50% 46%;
+  /* promote to its own GPU layer so repainting scrubbed frames is cheap */
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 /* legibility scrim — soft top + warm pooled bottom, plus a gentle vignette */

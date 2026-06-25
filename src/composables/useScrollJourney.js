@@ -16,14 +16,19 @@ function beatState(p, win) {
   const fadeIn = smoothstep(win.in[0], win.in[1], p)
   const fadeOut = 1 - smoothstep(win.out[0], win.out[1], p)
   const opacity = Math.min(fadeIn, fadeOut)
-  // Rises 44px -> 0 on the way in, drifts 0 -> -44px on the way out.
   const y = (1 - fadeIn) * 44 + (1 - fadeOut) * -44
   return { opacity, y }
 }
 
 /**
  * Pins the cinematic stage and ties video playback + poem reveals to scroll.
- * The footage is all-keyframe, so seeking each frame is instant and smooth.
+ *
+ * Smoothness: scrubbing a 1080p clip needs a freshly decoded frame per position.
+ * The earlier version set `currentTime` on every scroll event, which queued seeks
+ * faster than the decoder could satisfy them — that backlog is the "lag". Here we
+ * COALESCE: if a seek is already in flight (`video.seeking`) we just remember the
+ * latest target and apply it when the current seek finishes (`seeked` event). So
+ * the decoder is always working toward the freshest frame and never falls behind.
  *
  * Returns a cleanup function.
  */
@@ -41,7 +46,6 @@ export function createScrollJourney({
       ? videoEl.duration
       : 15.04
 
-  // quickSetters avoid per-frame style-string churn.
   const setHero = heroEl
     ? {
         opacity: gsap.quickSetter(heroEl, 'opacity'),
@@ -54,29 +58,49 @@ export function createScrollJourney({
     el
   }))
 
-  let lastTime = -1
+  // ~0.8 frame at 24fps — ignore sub-frame moves.
+  const SEEK_EPS = 0.034
+  let pendingTime = null
 
-  function render(p) {
-    // Drive the footage. Linear map progress -> currentTime.
-    const t = p * duration()
-    if (Math.abs(t - lastTime) > 0.012) {
+  function commitSeek(t) {
+    if (Math.abs(t - videoEl.currentTime) > SEEK_EPS) {
       try {
         videoEl.currentTime = t
-        lastTime = t
       } catch (e) {
-        /* seek not ready yet */
+        /* not seekable yet */
       }
     }
+  }
 
-    // Hero (the opening movement) holds, then lifts away.
+  function seekTo(t) {
+    if (!videoEl) return
+    // If a seek is in flight, remember the freshest target and bail; the
+    // `seeked` handler will pick it up. This paces seeks to the decoder.
+    if (videoEl.seeking) {
+      pendingTime = t
+      return
+    }
+    commitSeek(t)
+  }
+
+  function onSeeked() {
+    if (pendingTime == null) return
+    const t = pendingTime
+    pendingTime = null
+    commitSeek(t)
+  }
+
+  if (videoEl) videoEl.addEventListener('seeked', onSeeked)
+
+  function render(p) {
+    seekTo(clamp01(p) * duration())
+
     if (setHero) {
       const o = 1 - smoothstep(0.015, 0.085, p)
       setHero.opacity(o)
       setHero.y(-(1 - o) * 26)
       heroEl.style.pointerEvents = o > 0.5 ? 'auto' : 'none'
     }
-
-    // Poem beats.
     for (let i = 0; i < setters.length; i++) {
       const { opacity, y } = beatState(p, beats[i].window)
       setters[i].opacity(opacity)
@@ -91,7 +115,7 @@ export function createScrollJourney({
     trigger: journeyEl,
     start: 'top top',
     end: 'bottom bottom',
-    scrub: 0.6,
+    scrub: 0.5,
     pin: stageEl,
     pinSpacing: true,
     anticipatePin: 1,
@@ -100,10 +124,10 @@ export function createScrollJourney({
     onRefresh: (self) => render(self.progress)
   })
 
-  // Paint the initial frame.
   render(0)
 
   return () => {
+    if (videoEl) videoEl.removeEventListener('seeked', onSeeked)
     trigger.kill()
   }
 }
