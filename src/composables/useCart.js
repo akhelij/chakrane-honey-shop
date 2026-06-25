@@ -1,14 +1,12 @@
 import { reactive, computed } from 'vue'
 import { WHATSAPP_NUMBER, CURRENCY } from '../config.js'
 
-// Shared UI-only cart. Checkout opens a prefilled WhatsApp order message.
+// Shared UI-only cart. Adding does NOT open the full drawer (that blocks the
+// flow) — a slim sticky bar signals the cart instead. The drawer opens on demand.
 const state = reactive({
   items: [], // { id, name, price, qty }
-  toast: null,
   open: false
 })
-
-let toastTimer = null
 
 const count = computed(() => state.items.reduce((n, i) => n + i.qty, 0))
 const total = computed(() => state.items.reduce((s, i) => s + i.qty * i.price, 0))
@@ -20,11 +18,6 @@ function add(product) {
   } else {
     state.items.push({ id: product.id, name: product.name, price: product.price, qty: 1 })
   }
-  state.toast = product.name
-  clearTimeout(toastTimer)
-  toastTimer = setTimeout(() => (state.toast = null), 2200)
-  // open the side cart so the customer sees what they added
-  state.open = true
 }
 
 function setQty(id, qty) {
@@ -50,7 +43,6 @@ function closeCart() {
   state.open = false
 }
 
-// Build the Arabic order message for WhatsApp.
 function orderMessage() {
   const lines = state.items.map(
     (i) => `• ${i.name} × ${i.qty} = ${i.qty * i.price} ${CURRENCY}`
